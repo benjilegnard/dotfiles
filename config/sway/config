@@ -19,6 +19,8 @@ set $browser firefox
 
 ### Launchers
 
+# eww daemon
+exec eww daemon
 # launch taskbar indicators
 exec nm-applet --indicator
 exec blueman-applet

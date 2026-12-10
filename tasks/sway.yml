@@ -146,6 +146,41 @@
     group: root
     mode: "755"
 
+# Install eww (widgets) from source, not packaged and not on crates.io.
+# Needs the rust toolchain from tasks/rust.yml.
+- name: Install eww build dependencies
+  ansible.builtin.apt:
+    name:
+      - libgtk-3-dev
+      - libgtk-layer-shell-dev
+      - libpango1.0-dev
+      - libgdk-pixbuf-2.0-dev
+      - libdbusmenu-gtk3-dev
+      - libcairo2-dev
+      - libglib2.0-dev
+    install_recommends: false
+    state: present
+
+- name: Clone eww repository
+  become: true
+  become_user: "{{ user }}"
+  ansible.builtin.git:
+    repo: https://github.com/elkowar/eww.git
+    version: v0.6.0
+    dest: /home/{{ user }}/.cache/eww-src
+    depth: 1
+
+- name: Build and install eww (wayland only)
+  become: true
+  become_user: "{{ user }}"
+  ansible.builtin.command:
+    cmd: >-
+      /home/{{ user }}/.cargo/bin/cargo install --locked
+      --path crates/eww
+      --no-default-features --features wayland
+    chdir: /home/{{ user }}/.cache/eww-src
+    creates: /home/{{ user }}/.cargo/bin/eww
+
 # various configs and env vars
 - name: Enable theme in profile and rc files
   ansible.builtin.lineinfile:
