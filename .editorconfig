@@ -1,0 +1,25 @@
+root = true
+
+# matches .stylua.toml (and stylua defaults for unset options)
+[*.lua]
+indent_style = tab
+indent_size = 2
+tab_width = 2
+max_line_length = 120
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+charset = utf-8
+
+# EmmyLuaCodeStyle options (used by lua_ls formatter)
+quote_style = double
+call_arg_parentheses = keep
+trailing_table_separator = smart
+
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+charset = utf-8
