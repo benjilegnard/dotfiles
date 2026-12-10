@@ -16,10 +16,6 @@ return {
 					"diff",
 					-- diffview
 					"DiffviewFiles",
-					-- avante
-					"Avante",
-					"AvanteSelectedFiles",
-					"AvanteInput",
 				},
 				component_separators = { left = "", right = "" },
 				section_separators = { left = "", right = "" },
