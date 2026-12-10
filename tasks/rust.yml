@@ -1,0 +1,36 @@
+---
+# Rust toolchain, installed with rustup in the user home (~/.cargo, ~/.rustup).
+# Distro packages of rustc/cargo are often too old to build recent crates.
+- name: Install rust build dependencies
+  become: true
+  ansible.builtin.apt:
+    name:
+      - build-essential
+      - pkg-config
+      - curl
+    state: present
+
+- name: Download rustup installer
+  ansible.builtin.get_url:
+    url: https://sh.rustup.rs
+    dest: /tmp/rustup-init.sh
+    mode: "755"
+
+- name: Install rust toolchain with rustup
+  become: true
+  become_user: "{{ user }}"
+  ansible.builtin.command:
+    cmd: /tmp/rustup-init.sh -y --profile default --default-toolchain stable
+    creates: /home/{{ user }}/.cargo/bin/cargo
+
+- name: Add cargo bin directory to PATH in rc files
+  ansible.builtin.lineinfile:
+    path: /home/{{ user }}/{{ item }}
+    line: . "$HOME/.cargo/env"
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    create: true
+    mode: "644"
+  loop:
+    - .zshrc
+    - .bashrc

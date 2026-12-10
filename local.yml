@@ -10,6 +10,8 @@
   tasks:
     - name: Install CLI tools, configure shell and tmux
       ansible.builtin.include_tasks: tasks/term.yml
+    - name: Install rust toolchain
+      ansible.builtin.include_tasks: tasks/rust.yml
     - name: Install and configure sway and waybar
       ansible.builtin.include_tasks: tasks/sway.yml
     - name: Install common GUI apps
