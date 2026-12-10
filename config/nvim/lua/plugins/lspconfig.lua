@@ -8,6 +8,7 @@ return {
 		"hrsh7th/cmp-path",
 		"hrsh7th/cmp-cmdline",
 		"hrsh7th/nvim-cmp",
+		"b0o/schemastore.nvim",
 	},
 	config = function()
 		local cmp = require("cmp")
@@ -36,6 +37,48 @@ return {
 			},
 		})
 
+		vim.lsp.config("yamlls", {
+			settings = {
+				yaml = {
+					format = {
+						enable = true,
+						singleQuote = true,
+					},
+					validate = true,
+					hover = true,
+					completion = true,
+					schemaStore = {
+						-- You must disable built-in schemaStore support if you want to use
+						-- this plugin and its advanced options like `ignore`.
+						enable = false,
+						-- Avoid TypeError: Cannot read properties of undefined (reading 'length')
+						url = "",
+					},
+					schemas = require("schemastore").yaml.schemas(),
+				},
+			},
+		})
+
+		vim.lsp.config("jsonls", {
+			settings = {
+				json = {
+					schemas = require("schemastore").json.schemas(),
+					validate = { enable = true },
+				},
+			},
+		})
+
+		vim.lsp.config("rust_analyzer", {
+			settings = {
+				["rust-analyzer"] = {
+					check = {
+						command = "clippy",
+						extraArgs = { "--", "-W", "clippy::pedantic" },
+					},
+				},
+			},
+		})
+
 		require("mason").setup()
 		require("mason-lspconfig").setup({
 			ensure_installed = {
@@ -45,6 +88,7 @@ return {
 				"cssls",
 				"eslint",
 				"html",
+				"jdtls",
 				"jsonls",
 				"lua_ls",
 				"ltex_plus",
@@ -52,6 +96,7 @@ return {
 				"tailwindcss",
 				"ts_ls",
 				"vimls",
+				"yamlls",
 				"zls",
 			},
 			-- automatic_enable = true is the default; it calls vim.lsp.enable() for all installed servers
@@ -82,6 +127,11 @@ return {
 		end
 
 		cmp.setup({
+			snippet = {
+				expand = function(args)
+					vim.snippet.expand(args.body)
+				end,
+			},
 			sorting = {
 				comparators = {
 					deprioritize_test_imports,
