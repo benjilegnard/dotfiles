@@ -208,7 +208,6 @@ return {
 				vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Go to definition" })
 				vim.keymap.set("n", "<space>gh", vim.lsp.buf.hover, { buffer = ev.buf, desc = "Show hover" })
 				vim.keymap.set("n", "gri", vim.lsp.buf.implementation, { buffer = ev.buf, desc = "Go to implementation" })
-				vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, { buffer = ev.buf, desc = "Show signature help" })
 				vim.keymap.set(
 					"n",
 					"<space>wa",
