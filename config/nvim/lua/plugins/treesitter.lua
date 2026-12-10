@@ -1,4 +1,77 @@
+-- nvim-treesitter `main` branch (the `master` branch is archived and does not support recent neovim).
+-- Requires the `tree-sitter` CLI to install parsers.
+local parsers = {
+	"angular",
+	"bash",
+	"c",
+	"css",
+	"csv",
+	"dart",
+	"elixir",
+	"elm",
+	"erlang",
+	"go",
+	"groovy",
+	"graphql",
+	"html",
+	"java",
+	"javascript",
+	"jsdoc",
+	"json",
+	"kotlin",
+	"lua",
+	"make",
+	"prisma",
+	"rust",
+	"scss",
+	"toml",
+	"typescript",
+	"vimdoc",
+	"yaml",
+	"zig",
+	"xml",
+	"markdown",
+	"markdown_inline",
+}
+
 return {
 	"nvim-treesitter/nvim-treesitter",
+	branch = "main",
+	lazy = false,
 	build = ":TSUpdate",
+	config = function()
+		-- Use a maintained scss grammar that supports the module system
+		-- (`@use "x" as y;`, `@use "x" with (...)`, `@forward ... hide`, `m.func()`).
+		-- Highlights are adapted in queries/scss/highlights.scm.
+		vim.api.nvim_create_autocmd("User", {
+			pattern = "TSUpdate",
+			callback = function()
+				require("nvim-treesitter.parsers").scss = {
+					install_info = {
+						url = "https://github.com/savetheclocktower/tree-sitter-scss",
+						branch = "master",
+						revision = "f5dfc3b4609d01fb11af8c97f3948fffeff25e92",
+					},
+					maintainers = { "@savetheclocktower" },
+				}
+			end,
+		})
+
+		require("nvim-treesitter").install(parsers)
+
+		vim.api.nvim_create_autocmd("FileType", {
+			group = vim.api.nvim_create_augroup("UserTreesitter", {}),
+			callback = function(ev)
+				-- no-op if no parser is available for this filetype
+				if not pcall(vim.treesitter.start, ev.buf) then
+					return
+				end
+				vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				-- keep regex highlighting along treesitter for markdown
+				if ev.match == "markdown" then
+					vim.bo[ev.buf].syntax = "on"
+				end
+			end,
+		})
+	end,
 }
