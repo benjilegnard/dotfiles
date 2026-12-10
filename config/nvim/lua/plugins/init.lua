@@ -1,9 +1,6 @@
 -- various plugins
 return {
 
-	-- editorconfig support
-	"gpanders/editorconfig.nvim",
-
 	-- vscode-like breadcrumbs
 	{
 		"Bekaboo/dropbar.nvim",
