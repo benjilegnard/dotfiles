@@ -20,6 +20,7 @@ vim.opt.signcolumn = "yes"
 vim.opt.grepprg = "rg --vimgrep --no-heading --smart-case"
 vim.opt.grepformat = "%f:%l:%c:%m"
 
+vim.opt.winborder = "rounded"
 vim.diagnostic.config({ virtual_text = true })
 
 -- Sets how neovim will display certain whitespace characters in the editor.
