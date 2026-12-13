@@ -217,11 +217,6 @@ return {
 				vim.keymap.set("n", "<leader>cwl", function()
 					print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 				end, { buffer = ev.buf, desc = "List workspace folders" })
-				vim.keymap.set("n", "grf", function()
-					vim.lsp.buf.format({
-						async = true,
-					})
-				end, { buffer = ev.buf, desc = "Format" })
 			end,
 		})
 	end,
