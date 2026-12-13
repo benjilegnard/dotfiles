@@ -21,17 +21,21 @@ return {
 					return require("which-key.extras").expand.buf()
 				end,
 			},
-			{ "<leader>c", group = "Code (Trouble)" },
+			{ "<leader>c", group = "Code", mode = { "n", "v" } },
+			{ "<leader>cw", group = "LSP workspace folders" },
 			{ "<leader>d", group = "Debug" },
-			{ "<leader>f", group = "Find / format" },
+			{ "<leader>f", group = "Find" },
 			{ "<leader>g", group = "Git" },
-			{ "<leader>h", group = "Git hunks" },
+			{ "<leader>h", group = "Git hunks", mode = { "n", "v" } },
 			{ "<leader>l", group = "Launch (terminal apps)" },
+			-- no "white" in which-key colors: use the theme text color (Normal)
+			{ "<leader>q", group = "Session / quit", icon = { icon = "", hl = "Normal" } },
 			{ "<leader>r", group = "Run tests / coverage", icon = { icon = "󰙨", color = "green" } },
-			{ "<leader>S", group = "Session" },
-			{ "<leader>t", group = "Tree" },
-			{ "<leader>w", group = "LSP workspace" },
-			{ "<leader>x", group = "Trouble lists" },
+			{ "<leader>t", group = "Tree", icon = { icon = "󰙅", color = "orange" } },
+			{ "<leader>u", group = "Toggles" },
+			-- all <C-w> window commands, with labels
+			{ "<leader>w", proxy = "<c-w>", group = "Windows" },
+			{ "<leader>x", group = "Trouble lists", icon = { icon = "󰝖", color = "purple" } },
 
 			-- built-in LSP mappings
 			{ "gr", group = "LSP" },

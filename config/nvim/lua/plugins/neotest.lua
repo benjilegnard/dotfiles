@@ -69,5 +69,15 @@ return {
 			require("neotest").output.open()
 		end
 		vim.keymap.set("n", "<leader>ro", runOutput, { desc = "Open test output" })
+
+		vim.keymap.set("n", "<leader>rS", function()
+			require("neotest").summary.toggle()
+		end, { desc = "Toggle test summary" })
+		vim.keymap.set("n", "<leader>rl", function()
+			require("neotest").run.run_last()
+		end, { desc = "Run last test" })
+		vim.keymap.set("n", "<leader>rw", function()
+			require("neotest").watch.toggle(vim.fn.expand("%"))
+		end, { desc = "Watch tests in current file" })
 	end,
 }

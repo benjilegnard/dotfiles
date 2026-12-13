@@ -47,5 +47,15 @@ return {
 		vim.keymap.set("n", "<leader>fr", builtin.resume, {
 			desc = "Resume last search",
 		})
+		vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "Keymaps" })
+		vim.keymap.set("n", "<leader>fw", builtin.grep_string, { desc = "Grep word under cursor" })
+		vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Diagnostics" })
+		vim.keymap.set("n", "<leader>fo", builtin.oldfiles, { desc = "Recent files" })
+		vim.keymap.set("n", "<leader>f/", builtin.current_buffer_fuzzy_find, { desc = "Search in buffer" })
+
+		-- git pickers (<leader>g group, next to neogit / diffview)
+		vim.keymap.set("n", "<leader>gs", builtin.git_status, { desc = "Git status" })
+		vim.keymap.set("n", "<leader>gb", builtin.git_branches, { desc = "Git branches" })
+		vim.keymap.set("n", "<leader>gc", builtin.git_commits, { desc = "Git commits" })
 	end,
 }

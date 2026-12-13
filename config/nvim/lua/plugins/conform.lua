@@ -44,7 +44,7 @@ return {
 			},
 		})
 
-		vim.keymap.set("n", "<leader>fo", function()
+		vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 			require("conform").format({
 				async = true,
 			}, function(err)
