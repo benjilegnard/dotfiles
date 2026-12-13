@@ -69,6 +69,25 @@ return {
 			},
 		})
 
+		-- tsserver returns no inlay hints unless each kind is explicitly enabled
+		-- (toggled with <leader>uh, see remap.lua).
+		local ts_inlay_hints = {
+			includeInlayParameterNameHints = "literals", -- "none" | "literals" | "all"
+			includeInlayParameterNameHintsWhenArgumentMatchesName = false,
+			includeInlayVariableTypeHints = true,
+			includeInlayVariableTypeHintsWhenTypeMatchesName = false,
+			includeInlayFunctionParameterTypeHints = true,
+			includeInlayPropertyDeclarationTypeHints = true,
+			includeInlayFunctionLikeReturnTypeHints = true,
+			includeInlayEnumMemberValueHints = true,
+		}
+		vim.lsp.config("ts_ls", {
+			settings = {
+				typescript = { inlayHints = ts_inlay_hints },
+				javascript = { inlayHints = ts_inlay_hints },
+			},
+		})
+
 		vim.lsp.config("rust_analyzer", {
 			settings = {
 				["rust-analyzer"] = {
