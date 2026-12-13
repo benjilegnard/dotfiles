@@ -8,117 +8,121 @@ All plugins are already at their latest upstream commit (only `nvim-surround` is
 `BufModifiedSet` event that 0.13 removed. So "outdated" below means **abandoned or now built into
 Neovim**, not "needs `:Lazy update`".
 
-## 0. Sync drift between dotfiles and `~/.config/nvim`
-
-Fix this first so the repo matches what's actually running:
-
-| File | Repo | Live |
-|---|---|---|
-| `lua/plugins/avante.lua` | full avante.nvim spec (ollama/claude) | `return {}` (disabled) |
-| `lua/plugins/markdown-preview.lua` | `iamcco/markdown-preview.nvim` | `sammaji/markdown-preview.nvim` |
-| `lua/set.lua` | no `winborder` | `vim.o.winborder = "rounded"` |
-| `lazy-lock.json` | missing | present (decide whether to track it) |
-
-- [ ] Run `sync-back.sh` (or copy by hand) once the decisions below are made.
-
 ## 1. Outdated / redundant plugins
 
 | Plugin | Status | Action |
 |---|---|---|
-| `gpanders/editorconfig.nvim` | Archived; built in since 0.9 | Remove (`lua/plugins/init.lua`) |
-| `tpope/vim-commentary` | Built in since 0.10 (`gc`, `gcc`) | Remove (`lua/plugins/commentary.lua`) |
-| `antoinemadec/FixCursorHold.nvim` | Not needed since 0.8 | Remove from neotest deps |
-| `BurntSushi/ripgrep` | This is ripgrep's Rust source, not a plugin; lazy clones it into the plugin path | Remove from telescope deps (`rg` is a system binary) |
-| `rouge8/neotest-rust` | Archived | Replace with rustaceanvim's neotest adapter, or drop |
-| `williamboman/mason*.nvim` | Moved to `mason-org/` (works via redirect) | Rename in `lspconfig.lua` and `debug.lua` |
-| `m4xshen/hardtime.nvim` | Uses `vim.F.if_nil` (deprecated, removed in 0.15); latest upstream still does | Upstream issue, watch it |
-| `sindrets/diffview.nvim` | No commits since mid-2024 | Still works; keep an eye on it |
-| `garymjr/nvim-snippets` | Last commit 2024-07, and not set up (see bug 6) | Fix or replace (see §4) |
+| `yetone/avante.nvim` | Not used | **Done**: removed, plugins cleaned |
+| `tpope/vim-commentary` | Built in since 0.10 (`gc`, `gcc`) | **Done**: removed, plugin cleaned |
+| `kopecmaciej/vi-mongo.nvim` | Not used | **Done**: removed (spec, plugin folder, lockfile entry) |
+| `garymjr/nvim-snippets` | Last commit 2024-07 | **Removed**: replaced by blink.cmp's snippets source (see §4) |
+| `rouge8/neotest-rust` | Archived; works again since `cargo-nextest` is installed | Open: replace with rustaceanvim's neotest adapter, or drop |
+| `m4xshen/hardtime.nvim` | Uses `vim.F.if_nil` (deprecated, removed in 0.15); still there in `721a75b` (2026-10-02) | Open: upstream issue, watch it |
+| `Bekaboo/dropbar.nvim` | Uses `vim.F.npcall` (deprecated, removed in 0.15) in `sources/treesitter.lua` and `sources/path.lua`; still there in 14.3.0 (2026-11-29) | Open: upstream issue, watch it |
+| `sindrets/diffview.nvim` | No commits since mid-2024 | Open: still works, keep an eye on it |
 
 ## 2. Bugs
 
-- [ ] **`<C-space>` throws an error** — `vim.treesitter.incremental_selection` is `nil` in 0.13
-  (`lua/plugins/treesitter.lua`). 0.12 added built-in visual-mode node selection: `an` / `in`
-  and `]n` / `[n`. Delete the mapping.
-- [ ] **Wrong lualine theme** — startup shows "Theme `catppuccin` not found". Rename to
-  `theme = "catppuccin-nvim"` (`lua/plugins/lualine.lua`).
-- [ ] **catppuccin `integrations.native_lsp` is ignored** — moved to a top-level
-  `lsp_styles = { virtual_text = …, underlines = …, inlay_hints = … }`
-  (`lua/plugins/catppuccin.lua`). Also consider `auto_integrations = true`.
-- [ ] **Typo `vim.g.localmapleader`** (`init.lua`) → `vim.g.maplocalleader`.
-- [ ] **Telescope `opts` are ignored** — the `config` function never calls
-  `require("telescope").setup(opts)`, so the ui-select dropdown theme isn't applied.
-  `require("telescope.themes")` also runs at spec-load time; make `opts` a function.
-  `telescope-fzf-native` is never built (add `build = "make"`) and never loaded
-  (`load_extension("fzf")`).
-- [ ] **nvim-snippets does nothing** — no `opts`, so `setup()` is never called: friendly-snippets
-  aren't loaded and there's no `{ name = "snippets" }` source in cmp. Add
-  `opts = { friendly_snippets = true }` and the cmp source.
-- [ ] **LSP `<C-k>` overrides window navigation** in every LSP buffer (`lua/plugins/lspconfig.lua`).
-  Remove it; insert-mode `<C-s>` is already the default for signature help.
-- [ ] **ESLint diagnostics show twice** — both the `eslint` LSP (mason) and the `eslint` linter in
-  nvim-lint run. Keep one (LSP gives code actions/fix-all).
-- [ ] **Rust/Zig test debugging can't work** — neotest-rust and neotest-zig use `adapter = "lldb"`,
-  but no `dap.adapters.lldb` is defined; mason-nvim-dap only installs `delve`. Add `codelldb`
-  to `ensure_installed` and point the adapters at `"codelldb"`.
-- [ ] **Deprecated APIs**
+- [x] **`<C-space>` treesitter mapping** (`lua/plugins/treesitter.lua`) — removed. 0.12 has built-in
+  visual-mode node selection: `an` / `in` and `]n` / `[n` / `]N` / `[N`.
+- [x] **catppuccin `integrations.native_lsp` is ignored** — removed; `auto_integrations = true`.
+- [x] **Typo `vim.g.localmapleader`** (`init.lua`) → `vim.g.maplocalleader`.
+- [x] **Telescope `opts` are ignored** — `setup(opts)` is called, `opts` is a function,
+  `telescope-fzf-native` is built (`build = "make"`) and loaded.
+- [x] **nvim-snippets does nothing** — `opts = { friendly_snippets = true }`, `snippets` cmp source,
+  loaded on `InsertEnter`; custom `<Tab>` maps dropped (Neovim's defaults handle snippet jumps).
+- [x] **LSP `<C-k>` overrides window navigation** — removed; insert-mode `<C-s>` is the default.
+- [x] **neotest-jest fails on whole-file runs** (E5560) — its jest config lookup calls `vim.fn.glob()`
+  inside an async task (upstream bug, still present in `0e7979d`). Replaced through the
+  `jestConfigFile` option with a `vim.fs.root` / `vim.uv` lookup (`lua/plugins/neotest.lua`).
+  Remove the override once upstream fixes `util.root_pattern`.
+- [x] **Rust/Zig test debugging can't work** — adapters point at `codelldb`, installed by
+  mason-nvim-dap. neotest-zig always sends `command source ~/.lldbinit`, which makes codelldb abort
+  when the file is missing; a `dap.listeners.on_config` hook in `debug.lua` drops it.
+- [x] **Deprecated APIs**
   - `vim.diagnostic.goto_prev/next` → `vim.diagnostic.jump({ count = ∓1, float = true })`
-    (or just delete: `[d` / `]d` are defaults).
-  - gitsigns `undo_stage_hunk` → deprecated, `stage_hunk` now toggles.
-  - gitsigns `toggle_deleted` → `preview_hunk_inline`.
-  - trouble `auto_fold` is a v2 option that v3 doesn't have.
+    (kept the `[d` / `]d` overrides for `float = true`).
+  - gitsigns `undo_stage_hunk` → removed `<leader>hu`; `<leader>hs` on a staged hunk unstages it.
+  - gitsigns `toggle_deleted` → removed `<leader>td`, added `<leader>hi` (`preview_hunk_inline`).
+  - trouble `auto_fold` removed (v2 option, v3 doesn't have it).
+- [x] **shellcheck diagnostics show twice** in `sh` / `bash` buffers — `bashls` runs shellcheck
+  itself; removed `sh` / `bash` from nvim-lint (kept `zsh`, which bashls doesn't handle).
+- [x] **ESLint diagnostics show twice**: removed eslint from nvim-lint (it only runs oxlint for
+  js/ts now, when the project has an oxlint config); the eslint LSP is the only ESLint source and
+  keeps all code actions. Also set the eslint LSP `workingDirectory = { mode = "location" }`: with
+  lspconfig's default `"auto"`, ESLint ran from the nearest `package.json` and failed with
+  "Parsing error: Cannot read file" in monorepos whose root flat config uses root-relative paths.
 
 ## 3. Inconsistencies
 
-- [ ] **Redundant LSP mappings** — 0.11+ already provides `grn`, `gra`, `grr`, `gri`, `grt`, `gO`,
-  `K`, `[d` / `]d`, and sets `omnifunc`. Most of the `LspAttach` block can go; `<space>gh`
-  duplicates `K`.
-- [ ] **Mixed `<space>` and `<leader>`** in lspconfig and neotest mappings — pick `<leader>`.
-- [ ] **Two format mappings** — `grf` (LSP) and `<leader>fo` (conform). Keep conform. The
-  visual-mode exit logic in `<leader>fo` is dead code because it's mapped in normal mode only
-  (map it in `{ "n", "v" }` or drop the logic).
-- [ ] **Gitsigns `<leader>tb` / `<leader>td`** live in the `<leader>t*` group used by nvim-tree.
-  Move them under `<leader>h*`.
-- [ ] **Language coverage doesn't line up**
-  - Prettier missing for `typescriptreact`, `javascriptreact`, `css`, `scss`, `markdown`, `yaml`.
-  - No `tsx` treesitter parser (nor `scss`, `toml`, `diff`, `gitcommit`, `regex`).
-  - Python formatters configured, but no Python LSP or parser.
-  - Go has dap-go + delve, but no `gopls` and no `go` parser.
-- [ ] **Treesitter `main` branch gaps** — no indent
-  (`vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"`) or folding
-  (`vim.wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"`), and the `FileType` autocmd has no augroup.
-- [ ] **Leftovers**
-  - lualine still lists the Avante filetypes while avante is disabled.
-  - `.luarc.json` declares the packer-era `use` global.
-  - `~/.local/share/nvim/site/pack/core` holds an abandoned `vim.pack` attempt; lazy's health
-    check warns about it. Delete it.
-- [ ] **nvim-lint misses the first buffer** — it's lazy-loaded on `BufReadPost` and creates its
-  autocmd inside `config`, so the triggering buffer is never linted. Call `try_lint()` once at the
-  end of `config`, or load on `BufReadPre`.
-- [ ] `lspconfig.lua`: merging `make_client_capabilities()` is unnecessary with `vim.lsp.config`;
-  `cmp_lsp.default_capabilities()` alone is enough.
-- [ ] `remap.lua`: the seven `<leader>l*` terminal maps are copy-paste; factor into a helper.
+- [x] **Redundant LSP mappings** — the 0.11+ defaults (`grn`, `gra`, `grr`, `gri`, `grt`, `grx`,
+  `gO`, `K`, `omnifunc`) are no longer redefined; their which-key labels live in `which-key.lua`.
+  Kept `gd`, `gD` and `<leader>cw*` (no built-in default).
+- [x] **Mixed `<space>` and `<leader>`** — everything uses `<leader>`.
+- [x] **Two format mappings** — `grf` removed; formatting is `<leader>cf` (conform, normal + visual).
+- [x] **Python** — not used: removed the conform Python formatters (`isort`, `black`); no Python
+  parser or LSP planned.
+- [x] **Gitsigns `<leader>tb`** — moved to `<leader>hB` (also `<leader>ub`).
+- [x] **Leftovers**
+  - avante filetypes removed from `lualine.lua`.
+  - `.luarc.json`: dropped the packer-era `use` global; added `runtime.version = "LuaJIT"` and
+    `$VIMRUNTIME` as workspace library.
+  - `~/.local/share/nvim/site/pack/core` was recreated on every start by catppuccin's
+    `auto_integrations` (it calls `vim.pack.get()`, which creates the folder). `catppuccin.lua` now
+    hides `vim.pack.get` during setup; folder deleted, lazy's health check no longer sees it.
+- [x] `remap.lua`: the seven `<leader>l*` terminal maps are factored into a helper.
+- [x] **which-key layout** — group names (and icons for `r`, `t`, `x`, `q`) for every `<leader>`
+  prefix, buffer list in `<leader>b`, new keys: `<leader>g*` (neogit / diffview / telescope git),
+  `<leader>b*` (barbar), `-` (oil), `<leader>rc` / `<leader>rC` (coverage).
+- [x] **`<leader>` regrouping** — `c` Code (`cf` format, `cd` line diagnostics, `cw*` LSP workspace,
+  `cs` / `cl` Trouble), `u` Toggles (`uu` undotree, `ub` blame, `uh` inlay hints, `ul` virtual lines,
+  `uk` showkeys, `uw` wrap, `us` spell), `q` Session / quit (`qs` `ql` `qd` `qq`), `w` = `<C-w>`
+  proxy, `d` Debug (`db` `dB` `dc` `di` `do` `dO` `du` `dr` `dt`), more `<leader>f` / `<leader>r`
+  keys. Removed `<leader>e`, `<leader>q` (loclist), `<leader>u`, `<leader>S*`.
+- [x] **nvim-lint misses the first buffer** — now loaded on `BufReadPre` / `BufNewFile`, so its
+  `BufReadPost` autocmd exists before the first buffer is read.
+- [x] **Linters installed through Mason** — `shellcheck`, `jsonlint`, `yamllint`, `ansible-lint`, `markdownlint`
+  (used by nvim-lint) are installed on startup when missing (`mason_tools` in `lspconfig.lua`).
+- [x] **Treesitter folding**: the treesitter FileType autocmd sets `foldmethod = "expr"` and
+  `foldexpr = "v:lua.vim.treesitter.foldexpr()"` on the window (`vim.wo[0][0]`, so buffers without
+  a parser keep `manual`); `set.lua` sets `foldlevel` / `foldlevelstart = 99` (files open unfolded).
+- [x] `lspconfig.lua`: dropped the `make_client_capabilities()` merge; `vim.lsp.config("*")` only
+  passes the completion capabilities (now `blink.cmp.get_lsp_capabilities({}, false)`; neovim merges
+  them over the defaults, `client.lua:459`).
+- [x] **Language coverage lines up**
+  - conform: key `md` renamed to `markdown`. Filetypes listed in `formatting_on_demand`
+    (markdown) are only formatted with `<leader>cf`, never on save. Slide separators that survive
+    prettier: `reveal-slides-format.md`.
+  - Prettier added for `typescriptreact`, `javascriptreact`, `css`, `scss`, `yaml`.
+  - Treesitter parsers added: `tsx`, `diff`, `gitcommit`, `regex`.
+  - `gopls` added to mason-lspconfig `ensure_installed`.
 
 ## 4. Optional upgrades (0.12 / 0.13)
 
-- [ ] **nvim-cmp → blink.cmp, or native `vim.lsp.completion`** — would drop the 5 cmp plugins and
-  nvim-snippets (blink handles friendly-snippets itself).
-- [x] `vim.o.winborder = "rounded"` — already set in the live `set.lua`.
-- [ ] **ui2** (`require('vim._core.ui2').enable()`) could replace noice. Still experimental.
-- [ ] **Built-in multicursor** — `Q` now adds cursors instead of replaying the last macro. Old
-  behaviour snippet is in `:h news`.
-- [ ] **lazydev.nvim** instead of hand-written `lua_ls` globals / library.
-- [ ] **lazy bootstrap** has no error handling; add the `vim.v.shell_error` check from the lazy docs.
-- [ ] **lazy luarocks health error** — set `rocks = { enabled = false }` in `lazy-init.lua`
-  (no plugin needs luarocks).
-- [ ] Consider `vim.diagnostic.config({ virtual_lines = { current_line = true } })`; note that
-  in 0.13 `current_line` updates on `CursorHold`, so keep `updatetime` low (e.g. 250).
+- [x] `vim.o.winborder = "rounded"` — set in `set.lua`.
+- [x] **Virtual lines by default**: `set.lua` sets `virtual_lines = { current_line = true }` and
+  `virtual_text = { current_line = false }` (full message under the cursor line, short text on the
+  others, no duplicate), and `updatetime = 250` (`current_line` updates on `CursorHold`).
+  `<leader>ul` switches to virtual text only and back.
+- [x] **lazy bootstrap error handling**: `lazy-init.lua` checks `vim.v.shell_error` after the
+  clone (lazy docs pattern); on failure it shows the git output and exits.
+- [x] **lazy luarocks health error**: `rocks = { enabled = false }` in `lazy-init.lua` (lazy's
+  own health check says no plugin needs luarocks); `:checkhealth lazy` is all green.
+- [x] **Built-in multicursor**: kept the 0.13 defaults (`Q` / `{Visual}Q` / `zq{motion}` place
+  cursors, `<C-l>` clears them). The `<C-h/j/k/l>` window mappings were removed (`<C-w>` is used
+  instead), so `<C-l>` is free again. If the old `Q` (replay last macro) is missed, the snippet
+  is in `:h news` (`news.txt:82`).
+- [x] **nvim-cmp → blink.cmp**: `plugins/blink.lua` (`version = "1.*"`, prebuilt Rust fuzzy
+  matcher). Dropped nvim-cmp, cmp-nvim-lsp, cmp-buffer, cmp-path, cmp-cmdline and nvim-snippets.
+  Same sources (lsp, path, snippets with friendly-snippets, buffer), `enter` keymap preset
+  (+ `<C-d>` docs up), cmdline menu shown while typing, test-library items still sorted last.
 
-## Suggested order
+## What's left, suggested order
 
-1. §0 sync drift → decide avante / markdown-preview.
-2. §2 bugs (each one is small and self-contained).
-3. §1 removals, then `:Lazy clean` and `:Lazy restore` / `:Lazy sync`.
-4. §3 cleanups.
-5. §4 at leisure — the completion engine swap is the biggest change; do it on its own.
-6. Re-run `:checkhealth vim.deprecated vim.lsp lazy` and `:LualineNotices`.
+1. §1: decide on neotest-rust (rustaceanvim or drop); watch hardtime, dropbar and diffview.
+2. Before moving to Neovim 0.15: re-run `:checkhealth vim.deprecated`, hardtime and dropbar
+   must be fixed upstream (or replaced) by then.
+
+Last checks (2026-12-13): `vim.deprecated` only reports hardtime and dropbar; `vim.lsp` only
+"Unknown filetype" warnings from the default server configs (harmless); `lazy` all OK;
+lualine has no notices (`:LualineNotices` only exists when there are some).
