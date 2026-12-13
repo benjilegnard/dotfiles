@@ -35,13 +35,12 @@ return {
 				}),
 				require("neotest-zig")({
 					dap = {
-						adapter = "lldb",
+						adapter = "codelldb",
 					},
 				}),
 				require("neotest-vitest")({}),
 				require("neotest-rust")({
 					args = { "--no-capture" },
-					dap_adapter = "lldb",
 				}),
 			},
 		})
