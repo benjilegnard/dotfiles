@@ -1,6 +1,7 @@
 return {
 	"mfussenegger/nvim-lint",
-	event = { "BufReadPost", "BufWritePost", "InsertLeave" },
+	-- BufReadPre: loaded before BufReadPost fires, so the autocmd below also lints the first buffer
+	event = { "BufReadPre", "BufNewFile" },
 	config = function()
 		local lint = require("lint")
 
