@@ -63,6 +63,10 @@ return {
 
 		require("nvim-treesitter").install(parsers)
 
+		-- no dedicated mdx parser: highlight .mdx files with the markdown parser
+		vim.filetype.add({ extension = { mdx = "mdx" } })
+		vim.treesitter.language.register("markdown", "mdx")
+
 		vim.api.nvim_create_autocmd("FileType", {
 			group = vim.api.nvim_create_augroup("UserTreesitter", {}),
 			callback = function(ev)
@@ -75,7 +79,7 @@ return {
 				vim.wo[0][0].foldmethod = "expr"
 				vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
 				-- keep regex highlighting along treesitter for markdown
-				if ev.match == "markdown" then
+				if ev.match == "markdown" or ev.match == "mdx" then
 					vim.bo[ev.buf].syntax = "on"
 				end
 			end,
