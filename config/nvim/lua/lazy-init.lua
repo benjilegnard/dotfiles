@@ -27,4 +27,7 @@ vim.opt.rtp:prepend(lazypath)
 require("lazy").setup({
 	spec = "plugins", -- ~/.config/nvim/lua/plugins/ folder
 	change_detection = { notify = false },
+	-- no plugin needs luarocks (`:checkhealth lazy` says so); disabling it removes the
+	-- hererocks / luarocks health errors
+	rocks = { enabled = false },
 })
