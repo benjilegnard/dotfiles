@@ -17,6 +17,10 @@ vim.opt.undofile = true
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
 
+-- Open files with all folds open (folds come from treesitter, see plugins/treesitter.lua)
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+
 vim.opt.grepprg = "rg --vimgrep --no-heading --smart-case"
 vim.opt.grepformat = "%f:%l:%c:%m"
 

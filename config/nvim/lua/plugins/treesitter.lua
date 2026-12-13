@@ -67,6 +67,9 @@ return {
 					return
 				end
 				vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				-- treesitter folding (window-local options, set on the window showing the buffer)
+				vim.wo[0][0].foldmethod = "expr"
+				vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
 				-- keep regex highlighting along treesitter for markdown
 				if ev.match == "markdown" then
 					vim.bo[ev.buf].syntax = "on"
