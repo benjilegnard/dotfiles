@@ -1,3 +1,6 @@
+-- Filetypes formatted on demand only (<leader>cf), never on save.
+local formatting_on_demand = { "markdown" }
+
 return {
 	"stevearc/conform.nvim",
 	config = function()
@@ -20,26 +23,33 @@ return {
 					"prettier",
 					stop_after_first = true,
 				},
+				javascriptreact = { "prettierd", "prettier", stop_after_first = true },
+				typescriptreact = { "prettierd", "prettier", stop_after_first = true },
 				html = {
 					"prettierd",
 					"prettier",
 					stop_after_first = true,
 				},
+				css = { "prettierd", "prettier", stop_after_first = true },
+				scss = { "prettierd", "prettier", stop_after_first = true },
+				yaml = { "prettierd", "prettier", stop_after_first = true },
 				json = {
 					"oxfmt",
 					"prettier",
 					stop_after_first = true,
 				},
-				md = {
+				markdown = {
 					"prettier",
 					"oxfmt",
 					stop_after_first = true,
 				},
 			},
-			format_on_save = {
-				timeout_ms = 500,
-				lsp_format = "fallback",
-			},
+			format_on_save = function(bufnr)
+				if vim.tbl_contains(formatting_on_demand, vim.bo[bufnr].filetype) then
+					return
+				end
+				return { timeout_ms = 500, lsp_format = "fallback" }
+			end,
 		})
 
 		vim.keymap.set({ "n", "v" }, "<leader>cf", function()
