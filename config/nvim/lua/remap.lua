@@ -89,11 +89,12 @@ vim.keymap.set("n", "<leader>uh", function()
 end, { desc = "Inlay hints" })
 
 vim.keymap.set("n", "<leader>ul", function()
-	-- virtual lines (current line only) replace virtual text while enabled
+	-- on: virtual lines on the cursor line, virtual text on the others (default, see set.lua)
+	-- off: virtual text on every line
 	local enabled = not vim.diagnostic.config().virtual_lines
 	vim.diagnostic.config({
 		virtual_lines = enabled and { current_line = true } or false,
-		virtual_text = not enabled,
+		virtual_text = enabled and { current_line = false } or true,
 	})
 	notify_toggle("Diagnostic virtual lines", enabled)
 end, { desc = "Diagnostic virtual lines" })
