@@ -108,6 +108,7 @@ return {
 				"bashls",
 				"cssls",
 				"eslint",
+				"gopls",
 				"html",
 				"jdtls",
 				"jsonls",
