@@ -199,16 +199,10 @@ return {
 		vim.api.nvim_create_autocmd("LspAttach", {
 			group = vim.api.nvim_create_augroup("UserLspConfig", {}),
 			callback = function(ev)
-				-- Enable completion triggered by <c-x><c-o>
-				vim.bo[ev.buf].omnifunc = "v:lua.vim.lsp.omnifunc"
-
-				-- Buffer local mappings.
-				-- See `:help vim.lsp.*` for documentation on any of the below functions
-				vim.keymap.set("n", "gO", vim.lsp.buf.document_symbol, { buffer = ev.buf, desc = "Open document symbols" })
+				-- Only the mappings without a built-in default are defined here.
+				-- See `:help lsp-defaults`.
 				vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = ev.buf, desc = "Go to declaration" })
 				vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Go to definition" })
-				vim.keymap.set("n", "<leader>gh", vim.lsp.buf.hover, { buffer = ev.buf, desc = "Show hover" })
-				vim.keymap.set("n", "gri", vim.lsp.buf.implementation, { buffer = ev.buf, desc = "Go to implementation" })
 				vim.keymap.set(
 					"n",
 					"<leader>wa",
@@ -224,10 +218,6 @@ return {
 				vim.keymap.set("n", "<leader>wl", function()
 					print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 				end, { buffer = ev.buf, desc = "List workspace folders" })
-				vim.keymap.set("n", "grt", vim.lsp.buf.type_definition, { buffer = ev.buf, desc = "Go to type definition" })
-				vim.keymap.set("n", "grn", vim.lsp.buf.rename, { buffer = ev.buf, desc = "Rename" })
-				vim.keymap.set({ "n", "v" }, "gra", vim.lsp.buf.code_action, { buffer = ev.buf, desc = "Code action" })
-				vim.keymap.set("n", "grr", vim.lsp.buf.references, { buffer = ev.buf, desc = "Go to references" })
 				vim.keymap.set("n", "grf", function()
 					vim.lsp.buf.format({
 						async = true,
