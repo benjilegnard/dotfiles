@@ -6,21 +6,21 @@ return {
 	},
 	keys = {
 		{
-			"<leader>Ss",
+			"<leader>qs",
 			function()
 				require("persistence").load()
 			end,
 			desc = "Restore session (current dir)",
 		},
 		{
-			"<leader>Sl",
+			"<leader>ql",
 			function()
 				require("persistence").load({ last = true })
 			end,
 			desc = "Restore last session",
 		},
 		{
-			"<leader>Sd",
+			"<leader>qd",
 			function()
 				require("persistence").stop()
 			end,
