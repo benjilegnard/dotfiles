@@ -3,20 +3,13 @@ return {
 	dependencies = {
 		"mason-org/mason.nvim",
 		"mason-org/mason-lspconfig.nvim",
-		"hrsh7th/cmp-nvim-lsp",
-		"hrsh7th/cmp-buffer",
-		"hrsh7th/cmp-path",
-		"hrsh7th/cmp-cmdline",
-		"hrsh7th/nvim-cmp",
+		"saghen/blink.cmp",
 		"b0o/schemastore.nvim",
 	},
 	config = function()
-		local cmp = require("cmp")
-		local cmp_lsp = require("cmp_nvim_lsp")
-
 		-- Default config for all LSP servers.
 		vim.lsp.config("*", {
-			capabilities = cmp_lsp.default_capabilities(),
+			capabilities = require("blink.cmp").get_lsp_capabilities({}, false),
 		})
 
 		-- Server-specific config
@@ -123,88 +116,6 @@ return {
 			},
 			-- automatic_enable = true is the default; it calls vim.lsp.enable() for all installed servers
 		})
-		local compare = require("cmp.config.compare")
-
-		-- Deprioritize completions from test libraries
-		local deprioritize_test_imports = function(entry1, entry2)
-			local test_libs = { vitest = true, jest = true, mocha = true, chai = true }
-			local item1 = entry1:get_completion_item()
-			local item2 = entry2:get_completion_item()
-			local desc1 = (item1.labelDetails and item1.labelDetails.description) or item1.detail or ""
-			local desc2 = (item2.labelDetails and item2.labelDetails.description) or item2.detail or ""
-			local is_test1 = false
-			local is_test2 = false
-			for lib in pairs(test_libs) do
-				if desc1:find(lib, 1, true) then
-					is_test1 = true
-				end
-				if desc2:find(lib, 1, true) then
-					is_test2 = true
-				end
-			end
-			if is_test1 ~= is_test2 then
-				return not is_test1
-			end
-			return nil
-		end
-
-		cmp.setup({
-			snippet = {
-				expand = function(args)
-					vim.snippet.expand(args.body)
-				end,
-			},
-			sorting = {
-				comparators = {
-					deprioritize_test_imports,
-					compare.offset,
-					compare.exact,
-					compare.score,
-					compare.recently_used,
-					compare.locality,
-					compare.kind,
-					compare.length,
-					compare.order,
-				},
-			},
-			mapping = cmp.mapping.preset.insert({
-				["<C-n>"] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Select }),
-				["<C-p>"] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Select }),
-				["<C-d>"] = cmp.mapping.scroll_docs(-4),
-				["<C-f>"] = cmp.mapping.scroll_docs(4),
-				["<C-Space>"] = cmp.mapping.complete(),
-				["<C-e>"] = cmp.mapping.close(),
-				["<CR>"] = cmp.mapping.confirm({
-					behavior = cmp.ConfirmBehavior.Replace,
-					select = true,
-				}),
-			}),
-			sources = cmp.config.sources({
-				{ name = "nvim_lsp" },
-				{ name = "snippets" },
-				{ name = "path" },
-				{ name = "buffer" },
-			}),
-		})
-
-		-- `/` search cmdline completion from buffer
-		cmp.setup.cmdline({ "/", "?" }, {
-			mapping = cmp.mapping.preset.cmdline(),
-			sources = {
-				{ name = "buffer" },
-			},
-		})
-
-		-- `:` command cmdline completion with path support
-		cmp.setup.cmdline(":", {
-			mapping = cmp.mapping.preset.cmdline(),
-			sources = cmp.config.sources({
-				{ name = "path" },
-			}, {
-				{ name = "cmdline" },
-			}),
-		})
-
 		-- Global mappings.
 		-- See `:help vim.diagnostic.*` for documentation on any of the below functions
 		vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
