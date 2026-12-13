@@ -68,6 +68,16 @@ return {
 			},
 		})
 
+		-- The eslint LSP is the only ESLint source (nvim-lint only runs oxlint for js/ts).
+		-- Run ESLint from the project root (workspace folder) instead of the nearest package.json
+		-- ("auto"): in monorepos, a root flat config with paths like `projects/x/tsconfig.json`
+		-- otherwise fails with "Parsing error: Cannot read file".
+		vim.lsp.config("eslint", {
+			settings = {
+				workingDirectory = { mode = "location" },
+			},
+		})
+
 		vim.lsp.config("rust_analyzer", {
 			settings = {
 				["rust-analyzer"] = {

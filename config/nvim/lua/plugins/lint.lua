@@ -13,36 +13,19 @@ return {
 			typescriptreact = true,
 		}
 
+		-- eslint is not run here: the eslint LSP (lspconfig.lua) reports the same diagnostics and
+		-- provides the code actions. Only oxlint, when the project has a config for it.
 		local oxlint_files = { ".oxlintrc.json", "oxlint.config.ts" }
-		local eslint_files = {
-			"eslint.config.js",
-			"eslint.config.mjs",
-			"eslint.config.cjs",
-			"eslint.config.ts",
-			"eslint.config.mts",
-			"eslint.config.cts",
-			".eslintrc",
-			".eslintrc.js",
-			".eslintrc.cjs",
-			".eslintrc.json",
-			".eslintrc.yml",
-			".eslintrc.yaml",
-		}
 
 		local function js_linters(bufnr)
-			local linters = {}
 			if vim.fs.root(bufnr, oxlint_files) then
-				table.insert(linters, "oxlint")
+				return { "oxlint" }
 			end
-			if vim.fs.root(bufnr, eslint_files) then
-				table.insert(linters, "eslint")
-			end
-			return linters
+			return {}
 		end
 
 		lint.linters_by_ft = {
-			sh = { "shellcheck" },
-			bash = { "shellcheck" },
+			-- sh / bash: bashls already runs shellcheck; zsh isn't handled by bashls
 			zsh = { "shellcheck" },
 			markdown = { "markdownlint" },
 			json = { "jsonlint" },
