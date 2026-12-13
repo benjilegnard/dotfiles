@@ -185,14 +185,14 @@ return {
 
 		-- Global mappings.
 		-- See `:help vim.diagnostic.*` for documentation on any of the below functions
-		vim.keymap.set("n", "<space>e", vim.diagnostic.open_float, { desc = "Open diagnostic float" })
+		vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Open diagnostic float" })
 		vim.keymap.set("n", "[d", function()
 			vim.diagnostic.jump({ count = -1, float = true })
 		end, { desc = "Go to previous diagnostic" })
 		vim.keymap.set("n", "]d", function()
 			vim.diagnostic.jump({ count = 1, float = true })
 		end, { desc = "Go to next diagnostic" })
-		vim.keymap.set("n", "<space>q", vim.diagnostic.setloclist, { desc = "Set loclist" })
+		vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Set loclist" })
 
 		-- Use LspAttach autocommand to only map the following keys
 		-- after the language server attaches to the current buffer
@@ -207,21 +207,21 @@ return {
 				vim.keymap.set("n", "gO", vim.lsp.buf.document_symbol, { buffer = ev.buf, desc = "Open document symbols" })
 				vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = ev.buf, desc = "Go to declaration" })
 				vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = ev.buf, desc = "Go to definition" })
-				vim.keymap.set("n", "<space>gh", vim.lsp.buf.hover, { buffer = ev.buf, desc = "Show hover" })
+				vim.keymap.set("n", "<leader>gh", vim.lsp.buf.hover, { buffer = ev.buf, desc = "Show hover" })
 				vim.keymap.set("n", "gri", vim.lsp.buf.implementation, { buffer = ev.buf, desc = "Go to implementation" })
 				vim.keymap.set(
 					"n",
-					"<space>wa",
+					"<leader>wa",
 					vim.lsp.buf.add_workspace_folder,
 					{ buffer = ev.buf, desc = "Add workspace folder" }
 				)
 				vim.keymap.set(
 					"n",
-					"<space>wr",
+					"<leader>wr",
 					vim.lsp.buf.remove_workspace_folder,
 					{ buffer = ev.buf, desc = "Remove workspace folder" }
 				)
-				vim.keymap.set("n", "<space>wl", function()
+				vim.keymap.set("n", "<leader>wl", function()
 					print(vim.inspect(vim.lsp.buf.list_workspace_folders()))
 				end, { buffer = ev.buf, desc = "List workspace folders" })
 				vim.keymap.set("n", "grt", vim.lsp.buf.type_definition, { buffer = ev.buf, desc = "Go to type definition" })
