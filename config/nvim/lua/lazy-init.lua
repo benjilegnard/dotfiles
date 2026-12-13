@@ -30,4 +30,6 @@ require("lazy").setup({
 	-- no plugin needs luarocks (`:checkhealth lazy` says so); disabling it removes the
 	-- hererocks / luarocks health errors
 	rocks = { enabled = false },
+	-- lazy defaults to border = "none" and ignores 'winborder' (unlike mason)
+	ui = { border = "rounded" },
 })
