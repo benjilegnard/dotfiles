@@ -3,7 +3,6 @@ return {
 	config = function()
 		require("trouble").setup({
 			auto_preview = false,
-			auto_fold = true,
 		})
 
 		vim.keymap.set("n", "[t", function()
