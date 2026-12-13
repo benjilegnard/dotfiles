@@ -35,10 +35,12 @@ return {
 				yaml = { "prettierd", "prettier", stop_after_first = true },
 				json = {
 					"oxfmt",
+					"prettierd",
 					"prettier",
 					stop_after_first = true,
 				},
 				markdown = {
+					"prettierd",
 					"prettier",
 					"oxfmt",
 					stop_after_first = true,
