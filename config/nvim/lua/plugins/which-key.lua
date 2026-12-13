@@ -12,6 +12,28 @@ return {
 		-- Labels only (no rhs): readable names for Neovim's built-in LSP mappings,
 		-- whose own descriptions are raw function names like "vim.lsp.buf.rename()".
 		spec = {
+			-- <leader> groups
+			{
+				"<leader>b",
+				group = "Buffers",
+				-- lists open buffers as 0-9 entries in the popup
+				expand = function()
+					return require("which-key.extras").expand.buf()
+				end,
+			},
+			{ "<leader>c", group = "Code (Trouble)" },
+			{ "<leader>d", group = "Debug" },
+			{ "<leader>f", group = "Find / format" },
+			{ "<leader>g", group = "Git" },
+			{ "<leader>h", group = "Git hunks" },
+			{ "<leader>l", group = "Launch (terminal apps)" },
+			{ "<leader>r", group = "Run tests / coverage", icon = { icon = "󰙨", color = "green" } },
+			{ "<leader>S", group = "Session" },
+			{ "<leader>t", group = "Tree" },
+			{ "<leader>w", group = "LSP workspace" },
+			{ "<leader>x", group = "Trouble lists" },
+
+			-- built-in LSP mappings
 			{ "gr", group = "LSP" },
 			{ "grn", desc = "Rename" },
 			{ "gra", desc = "Code action", mode = { "n", "x" } },
