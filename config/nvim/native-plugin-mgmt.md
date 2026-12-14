@@ -1,5 +1,57 @@
 # Migration plan: lazy.nvim → pack.nvim (native `vim.pack`)
 
+## Status (2026-12-14)
+
+Phases 0 to 4 are done on `feature/native-pack`. Phase 5 (switch-over) has not started: try it
+first with `NVIM_APPNAME=nvim-pack nvim` (`~/.config/nvim-pack` is a symlink to `config/nvim/`
+in the repo).
+
+Reading pack.nvim's source (commit `b7d4052`) during implementation corrected some of the
+assumptions below:
+
+- **Implicit laziness exists**: like lazy.nvim, a spec with `cmd`/`event`/`ft`/`keys` is lazy
+  when `lazy` is unset. No `lazy = true` was added to those specs.
+- **`version = "1.*"` works** (`vim.version.range` accepts it), so blink.cmp is unchanged. It got
+  the same commit as in `lazy-lock.json`, and the prebuilt fuzzy binary downloaded fine.
+- **`opts` functions are not evaluated**: pack.nvim passes `opts` to `config()` as-is.
+  `telescope.lua` now builds its options inside `config`.
+- **Default `main` module detection exists** (from the repo name, minus `.nvim`), so the
+  `opts = {}` specs work unchanged.
+- **Dependencies** only listed by name are registered as "implicit" and load with their parent.
+  A later full spec replaces them. Shared libraries are declared once, with `lazy = true`, in
+  `lua/plugins/libs.lua` (dropbar and render-markdown, which used to share that file as
+  `lua/plugins/init.lua`, now have their own files).
+- **`require("pack").stats()` returns a string**, so the dashboard footer uses
+  `require("pack").status()` (`loaded`, `total`). It measures the startup time itself, from
+  `vim.g.start_time` set at the top of `init.lua`.
+- **nvim-coverage has no tags**, so `version = "*"` left the plugin in an inconsistent state
+  (`:checkhealth vim.pack` warning). It was removed, and the plugin now tracks the default branch.
+- **Lockfile**: `stdpath("config")/nvim-pack-lock.json` (so `config/nvim/nvim-pack-lock.json`
+  through the symlink). Disabled plugins (`x` in the dashboard) go to `nvim-pack-extra.json` in
+  the same dir.
+- **Don't quit Neovim while plugins install**: pack.nvim installs in the background, and quitting
+  between clone and checkout leaves an empty plugin directory. Fix it by deleting the folder in
+  `site/pack/core/opt/` and restarting.
+
+Test results (headless, `NVIM_APPNAME=nvim-pack`):
+
+- All 48 plugins installed. 33 load at startup; 15 are lazy (cmd/keys/event/ft) or deps of lazy
+  plugins.
+- Triggers checked:
+  - `UIEnter`: which-key, noice, flash, surround
+  - `BufReadPre`: lint, persistence
+  - `ft = markdown`: markdown-preview
+  - commands: `:Trouble`, `:DiffviewOpen`
+  - `<leader>db` key: dap, dap-ui and mason-nvim-dap load along with it
+- Build hooks: telescope-fzf-native `make` (`libfzf.so`), treesitter `:TSUpdate` + 37 parsers,
+  blink binary.
+- `:checkhealth pack vim.pack telescope blink.cmp`: no errors. The remaining warnings come from the
+  config itself (noice hover disabled, which-key `gc` overlap), not from the migration.
+- Startup (`--startuptime`, 5 runs): ~133 ms with pack.nvim vs ~123 ms with lazy.nvim.
+
+Still to check interactively: UI, colors / catppuccin integrations, the dashboard footer, the
+`:Pack` dashboard, and the Phase 4 checklist items that need a real UI.
+
 ## Why
 
 Neovim 0.12 ships a native package manager, `vim.pack`, which handles cloning, checking out
@@ -127,7 +179,7 @@ what needs to change or be checked.
 | `which-key.lua`                                                                                                                | Optional: add a `<leader>p` group ("Plugins") with `<leader>pp` → `:Pack`, `<leader>ps` → `:Pack sync`, `<leader>pu` → `:Pack update`, `<leader>pc` → `:Pack clean`.                                                                                                                            |
 
 Shared dependencies: because of "first registration wins", declare each shared lib once, in the
-existing `lua/plugins/init.lua` (next to dropbar and render-markdown, no separate `libs.lua`), with
+dedicated `lua/plugins/libs.lua` (formerly `init.lua`; dropbar and render-markdown moved to their own files), with
 `lazy = true` so they load only when a plugin depending on them does:
 
 - `nvim-lua/plenary.nvim`
