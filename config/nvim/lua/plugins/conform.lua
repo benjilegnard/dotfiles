@@ -47,7 +47,7 @@ return {
 				},
 			},
 			format_on_save = function(bufnr)
-				if vim.tbl_contains(formatting_on_demand, vim.bo[bufnr].filetype) then
+				if vim.g.disable_autoformat or vim.tbl_contains(formatting_on_demand, vim.bo[bufnr].filetype) then
 					return
 				end
 				return { timeout_ms = 500, lsp_format = "fallback" }
@@ -69,5 +69,11 @@ return {
 		end, {
 			desc = "Format code",
 		})
+
+		-- toggle (<leader>u group), checked by format_on_save above
+		vim.keymap.set("n", "<leader>uf", function()
+			vim.g.disable_autoformat = not vim.g.disable_autoformat
+			vim.notify("Format on save " .. (vim.g.disable_autoformat and "off" or "on"), vim.log.levels.INFO)
+		end, { desc = "Format on save" })
 	end,
 }

@@ -215,6 +215,12 @@ stated otherwise.
 | `<leader>ub` | n    | Line blame               |
 | `<leader>uu` | n    | Undotree                 |
 | `<leader>uk` | n    | Showkeys                 |
+| `<leader>uf` | n    | Format on save           |
+| `<leader>ud` | n    | Diagnostics              |
+| `<leader>un` | n    | Relative numbers         |
+| `<leader>uc` | n    | Conceal                  |
+| `<leader>ui` | n    | Invisible chars          |
+| `<leader>ut` | n    | Treesitter highlight     |
 
 ### `<leader>w` Windows
 

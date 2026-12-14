@@ -75,7 +75,7 @@ vim.keymap.set("n", "<leader>pP", "<cmd>Pack profile<cr>", { desc = "Profile" })
 -- Quit (<leader>q group, shared with persistence.nvim sessions)
 vim.keymap.set("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit all" })
 
--- Toggles (<leader>u group). Undotree, line blame and showkeys are set in their plugin files.
+-- Toggles (<leader>u group). Undotree, line blame, showkeys and format on save are set in their plugin files.
 local function notify_toggle(name, enabled)
 	vim.notify(name .. (enabled and " on" or " off"), vim.log.levels.INFO)
 end
@@ -106,3 +106,34 @@ vim.keymap.set("n", "<leader>us", function()
 	vim.wo.spell = not vim.wo.spell
 	notify_toggle("Spell", vim.wo.spell)
 end, { desc = "Spell" })
+
+vim.keymap.set("n", "<leader>ud", function()
+	local enabled = not vim.diagnostic.is_enabled()
+	vim.diagnostic.enable(enabled)
+	notify_toggle("Diagnostics", enabled)
+end, { desc = "Diagnostics" })
+
+vim.keymap.set("n", "<leader>un", function()
+	vim.wo.relativenumber = not vim.wo.relativenumber
+	notify_toggle("Relative numbers", vim.wo.relativenumber)
+end, { desc = "Relative numbers" })
+
+vim.keymap.set("n", "<leader>uc", function()
+	vim.wo.conceallevel = vim.wo.conceallevel == 0 and 2 or 0
+	notify_toggle("Conceal", vim.wo.conceallevel > 0)
+end, { desc = "Conceal" })
+
+vim.keymap.set("n", "<leader>ui", function()
+	vim.wo.list = not vim.wo.list
+	notify_toggle("Invisible chars", vim.wo.list)
+end, { desc = "Invisible chars" })
+
+vim.keymap.set("n", "<leader>ut", function()
+	local enabled = not vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()]
+	if enabled then
+		vim.treesitter.start()
+	else
+		vim.treesitter.stop()
+	end
+	notify_toggle("Treesitter highlight", enabled)
+end, { desc = "Treesitter highlight" })
