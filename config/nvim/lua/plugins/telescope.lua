@@ -3,7 +3,7 @@ return {
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		"nvim-telescope/telescope-ui-select.nvim",
-		"nvim-telescope/telescope-fzf-native.nvim", -- built in plugins/init.lua
+		"nvim-telescope/telescope-fzf-native.nvim", -- built in plugins/libs.lua
 		"nvim-treesitter/nvim-treesitter",
 		"nvim-tree/nvim-web-devicons",
 	},
