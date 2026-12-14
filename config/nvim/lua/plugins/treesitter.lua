@@ -11,6 +11,8 @@ local parsers = {
 	"elixir",
 	"elm",
 	"erlang",
+	"git_config",
+	"git_rebase",
 	"gitcommit",
 	"go",
 	"groovy",
