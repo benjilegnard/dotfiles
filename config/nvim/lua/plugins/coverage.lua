@@ -1,6 +1,5 @@
 return {
 	"andythigpen/nvim-coverage",
-	version = "*",
 	cmd = { "Coverage", "CoverageLoad", "CoverageToggle", "CoverageSummary" },
 	keys = {
 		{

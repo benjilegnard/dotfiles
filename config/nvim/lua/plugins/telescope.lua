@@ -3,13 +3,15 @@ return {
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		"nvim-telescope/telescope-ui-select.nvim",
-		{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+		"nvim-telescope/telescope-fzf-native.nvim", -- built in plugins/init.lua
 		"nvim-treesitter/nvim-treesitter",
 		"nvim-tree/nvim-web-devicons",
 	},
-	-- function so `telescope.themes` is only required when the plugin loads
-	opts = function()
-		return {
+	config = function()
+		local telescope = require("telescope")
+		-- built here: pack.nvim doesn't evaluate `opts` functions, and a plain table would
+		-- require `telescope.themes` before the plugin is loaded
+		local opts = {
 			extensions = {
 				["ui-select"] = {
 					require("telescope.themes").get_dropdown({
@@ -19,9 +21,6 @@ return {
 			},
 			pickers = {},
 		}
-	end,
-	config = function(_, opts)
-		local telescope = require("telescope")
 		telescope.setup(opts)
 		telescope.load_extension("ui-select")
 		-- native sorter, skipped if the C library was not built

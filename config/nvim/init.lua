@@ -1,4 +1,7 @@
--- Make sure to set `mapleader` before lazy so your mappings are correct
+-- startup timestamp, shown in the dashboard footer
+vim.g.start_time = vim.uv.hrtime()
+
+-- Make sure to set `mapleader` before pack.nvim so your mappings are correct
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
 -- disable netrw at the very start of your init.lua
@@ -12,6 +15,6 @@ vim.opt.termguicolors = true
 vim.g.have_nerd_font = true
 
 -- files loaded from ~/.config/nvim/lua folder
-require("lazy-init")
+require("pack-init")
 require("remap")
 require("set")

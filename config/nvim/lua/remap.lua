@@ -65,6 +65,13 @@ vim.api.nvim_create_autocmd("TermClose", {
 	end,
 })
 
+-- Plugins (<leader>p group, pack.nvim)
+vim.keymap.set("n", "<leader>pp", "<cmd>Pack<cr>", { desc = "Dashboard" })
+vim.keymap.set("n", "<leader>ps", "<cmd>Pack sync<cr>", { desc = "Sync (install / update / clean)" })
+vim.keymap.set("n", "<leader>pu", "<cmd>Pack update<cr>", { desc = "Update" })
+vim.keymap.set("n", "<leader>pc", "<cmd>Pack clean<cr>", { desc = "Clean unused" })
+vim.keymap.set("n", "<leader>pP", "<cmd>Pack profile<cr>", { desc = "Profile" })
+
 -- Quit (<leader>q group, shared with persistence.nvim sessions)
 vim.keymap.set("n", "<leader>qq", "<cmd>qa<cr>", { desc = "Quit all" })
 
