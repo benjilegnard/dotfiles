@@ -1,13 +1,14 @@
 # Neovim config
 
-Plugins are managed with [lazy.nvim](https://github.com/folke/lazy.nvim), one spec per file in
-`lua/plugins/`. `<leader>` is `<Space>`.
+Plugins are managed with [pack.nvim](https://github.com/igmrrf/pack.nvim) on top of Neovim's native
+`vim.pack`, one spec per file in `lua/plugins/`. Shared libraries are declared in
+`lua/plugins/init.lua`. `<leader>` is `<Space>`.
 
 ## Plugins
 
 | Plugin                                                                                   | Description                                                                | Config                                                   |
 | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------- |
-| [lazy.nvim](https://github.com/folke/lazy.nvim)                                          | Plugin manager                                                             | [lazy-init.lua](lua/lazy-init.lua)                       |
+| [pack.nvim](https://github.com/igmrrf/pack.nvim)                                         | Plugin manager: UI and lazy loading on top of the native `vim.pack`        | [pack-init.lua](lua/pack-init.lua)                       |
 | [barbar.nvim](https://github.com/romgrk/barbar.nvim)                                     | Tabline listing open buffers, with pick / pin / close                      | [barbar.lua](lua/plugins/barbar.lua)                     |
 | [blink.cmp](https://github.com/saghen/blink.cmp)                                         | Completion engine (LSP, path, snippets, buffer and cmdline sources)        | [blink.lua](lua/plugins/blink.lua)                       |
 | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets)                     | Collection of VSCode-style snippets used by blink.cmp                      | -                                                        |
@@ -20,7 +21,7 @@ Plugins are managed with [lazy.nvim](https://github.com/folke/lazy.nvim), one sp
 | [SchemaStore.nvim](https://github.com/b0o/SchemaStore.nvim)                              | JSON / YAML schemas for jsonls and yamlls                                  | -                                                        |
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)                    | Treesitter parsers installer, highlighting, indentation and folding        | [treesitter.lua](lua/plugins/treesitter.lua)             |
 | [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)                       | Fuzzy finder (files, grep, buffers, git, diagnostics...)                   | [telescope.lua](lua/plugins/telescope.lua)               |
-| [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Native fzf sorter for telescope                                            | -                                                        |
+| [telescope-fzf-native.nvim](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Native fzf sorter for telescope                                            | [init.lua](lua/plugins/init.lua)                         |
 | [telescope-ui-select.nvim](https://github.com/nvim-telescope/telescope-ui-select.nvim)   | Uses telescope for `vim.ui.select` (code actions, etc.)                    | -                                                        |
 | [which-key.nvim](https://github.com/folke/which-key.nvim)                                | Popup showing available keybindings, grouped                               | [which-key.lua](lua/plugins/which-key.lua)               |
 | [flash.nvim](https://github.com/folke/flash.nvim)                                        | Jump anywhere with search labels, treesitter selections                    | [flash.lua](lua/plugins/flash.lua)                       |
@@ -28,11 +29,11 @@ Plugins are managed with [lazy.nvim](https://github.com/folke/lazy.nvim), one sp
 | [hardtime.nvim](https://github.com/m4xshen/hardtime.nvim)                                | Hints to break bad vim habits (repeated `hjkl`, etc.)                      | [hardtime.lua](lua/plugins/hardtime.lua)                 |
 | [neoscroll.nvim](https://github.com/karb94/neoscroll.nvim)                               | Smooth scrolling                                                           | [neoscroll.lua](lua/plugins/neoscroll.lua)               |
 | [noice.nvim](https://github.com/folke/noice.nvim)                                        | Replaces the UI for messages, cmdline and popupmenu                        | [noice.lua](lua/plugins/noice.lua)                       |
-| [nui.nvim](https://github.com/MunifTanjim/nui.nvim)                                      | UI component library (used by noice and hardtime)                          | -                                                        |
+| [nui.nvim](https://github.com/MunifTanjim/nui.nvim)                                      | UI component library (used by noice and hardtime)                          | [init.lua](lua/plugins/init.lua)                         |
 | [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim)                             | Statusline                                                                 | [lualine.lua](lua/plugins/lualine.lua)                   |
 | [dropbar.nvim](https://github.com/Bekaboo/dropbar.nvim)                                  | VSCode-like breadcrumbs in the winbar                                      | [init.lua](lua/plugins/init.lua)                         |
 | [dashboard-nvim](https://github.com/nvimdev/dashboard-nvim)                              | Start screen with shortcuts                                                | [dashboard.lua](lua/plugins/dashboard.lua)               |
-| [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)                      | File type icons                                                            | -                                                        |
+| [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons)                      | File type icons                                                            | [init.lua](lua/plugins/init.lua)                         |
 | [nvim-tree.lua](https://github.com/nvim-tree/nvim-tree.lua)                              | File explorer tree (floating window)                                       | [nvim-tree.lua](lua/plugins/nvim-tree.lua)               |
 | [oil.nvim](https://github.com/stevearc/oil.nvim)                                         | Edit the file system like a buffer                                         | [oil.lua](lua/plugins/oil.lua)                           |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim)                              | Git signs in the gutter, hunk actions, line blame                          | [gitsigns.lua](lua/plugins/gitsigns.lua)                 |
@@ -47,8 +48,8 @@ Plugins are managed with [lazy.nvim](https://github.com/folke/lazy.nvim), one sp
 | [neotest-vitest](https://github.com/marilari88/neotest-vitest)                           | Vitest adapter for neotest                                                 | -                                                        |
 | [neotest-rust](https://github.com/rouge8/neotest-rust)                                   | Rust (cargo-nextest) adapter for neotest                                   | -                                                        |
 | [neotest-zig](https://github.com/lawrence-laz/neotest-zig)                               | Zig adapter for neotest                                                    | -                                                        |
-| [nvim-nio](https://github.com/nvim-neotest/nvim-nio)                                     | Async IO library (used by neotest and nvim-dap-ui)                         | -                                                        |
-| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)                                 | Lua utility library (used by telescope and neotest)                        | -                                                        |
+| [nvim-nio](https://github.com/nvim-neotest/nvim-nio)                                     | Async IO library (used by neotest and nvim-dap-ui)                         | [init.lua](lua/plugins/init.lua)                         |
+| [plenary.nvim](https://github.com/nvim-lua/plenary.nvim)                                 | Lua utility library (used by telescope and neotest)                        | [init.lua](lua/plugins/init.lua)                         |
 | [nvim-coverage](https://github.com/andythigpen/nvim-coverage)                            | Displays test coverage in the sign column                                  | [coverage.lua](lua/plugins/coverage.lua)                 |
 | [undotree](https://github.com/mbbill/undotree)                                           | Undo history visualizer                                                    | [undotree.lua](lua/plugins/undotree.lua)                 |
 | [persistence.nvim](https://github.com/folke/persistence.nvim)                            | Automatic session saving / restoring                                       | [persistence.lua](lua/plugins/persistence.lua)           |
@@ -159,6 +160,16 @@ stated otherwise.
 | `<leader>ls` | n    | Serpl (search / replace) |
 | `<leader>lh` | n    | Btop (processes)         |
 | `<leader>lc` | n    | Cmus (music)             |
+
+### `<leader>p` Plugins (pack.nvim)
+
+| Keys         | Mode | Description                     |
+| ------------ | ---- | ------------------------------- |
+| `<leader>pp` | n    | Dashboard                       |
+| `<leader>ps` | n    | Sync (install / update / clean) |
+| `<leader>pu` | n    | Update                          |
+| `<leader>pc` | n    | Clean unused                    |
+| `<leader>pP` | n    | Profile                         |
 
 ### `<leader>q` Session / quit
 

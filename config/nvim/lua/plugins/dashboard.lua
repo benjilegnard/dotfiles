@@ -70,10 +70,10 @@ return {
 						key = "m",
 					},
 					{
-						action = "Lazy",
-						desc = " Lazy",
-						icon = "󰒲 ",
-						key = "l",
+						action = "Pack",
+						desc = " Pack",
+						icon = "󰏗 ",
+						key = "p",
 					},
 					{
 						action = function()
@@ -85,17 +85,17 @@ return {
 					},
 				},
 				footer = function()
-					local stats = require("lazy").stats()
-					local ms = (math.floor(stats.startuptime * 100 + 0.5) / 100)
+					local ms = math.floor((vim.uv.hrtime() - vim.g.start_time) / 1e5 + 0.5) / 10
 					local version = vim.version()
 					local nvim_version_info = "v" .. version.major .. "." .. version.minor .. "." .. version.patch
+					local st = require("pack").status()
 					return {
 						"⚡ Neovim "
 							.. nvim_version_info
 							.. " loaded "
-							.. stats.loaded
+							.. st.loaded
 							.. "/"
-							.. stats.count
+							.. st.total
 							.. " plugins in "
 							.. ms
 							.. "ms",

@@ -1,6 +1,6 @@
 return {
 	"folke/which-key.nvim",
-	event = "VeryLazy",
+	event = "UIEnter",
 	dependencies = {
 		"nvim-tree/nvim-web-devicons",
 	},
@@ -28,6 +28,7 @@ return {
 			{ "<leader>g", group = "Git" },
 			{ "<leader>h", group = "Git hunks", mode = { "n", "v" } },
 			{ "<leader>l", group = "Launch (terminal apps)" },
+			{ "<leader>p", group = "Plugins (pack.nvim)", icon = { icon = "󰏗", color = "blue" } },
 			-- no "white" in which-key colors: use the theme text color (Normal)
 			{ "<leader>q", group = "Session / quit", icon = { icon = "", hl = "Normal" } },
 			{ "<leader>r", group = "Run tests / coverage", icon = { icon = "󰙨", color = "green" } },

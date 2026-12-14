@@ -1,6 +1,6 @@
 return {
 	"folke/noice.nvim",
-	event = "VeryLazy",
+	event = "UIEnter",
 	opts = {
 		presets = {
 			command_palette = false,
