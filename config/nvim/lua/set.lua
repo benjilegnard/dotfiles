@@ -29,7 +29,13 @@ vim.opt.winborder = "rounded"
 -- other lines (<leader>ul switches back to virtual text only).
 vim.diagnostic.config({
 	virtual_text = { current_line = false },
-	virtual_lines = { current_line = true },
+	virtual_lines = {
+		current_line = true,
+		source = "if_many",
+		format = function(d)
+			return d.code and string.format("%s [%s]", d.message, d.code) or d.message
+		end,
+	},
 })
 -- current_line diagnostics, CursorHold and swap writes wait for this (default 4000 ms)
 vim.opt.updatetime = 250
